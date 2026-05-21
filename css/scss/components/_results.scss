@@ -1,0 +1,165 @@
+.results {
+    margin-bottom: 4.5rem;
+
+    @media #{$lg} {
+        margin-bottom: 3.5rem;
+    }
+
+    .title-block {
+        @media #{$lg} {
+            margin-bottom: 0;
+        }
+    }
+
+    &__slider {
+        position: relative;
+        padding-bottom: 4rem;
+        margin-bottom: 6rem;
+
+        @media #{$lg} {
+            padding-bottom: 2.2rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .swiper {
+            overflow: visible;
+
+            &-wrapper {
+                display: flex;
+            }
+            
+            &-slide {
+                height: auto;
+                transition: opacity .5s ease-in-out, scale .5s ease-in-out;
+                opacity: 0;
+                scale: 0.8;
+
+                @media #{$lg} {
+                    width: auto !important;
+                    opacity: 1;
+                    scale: 1;
+                }
+            }
+
+            &-slide-active,
+            &-slide-active + .swiper-slide,
+            &-slide-active + .swiper-slide + .swiper-slide {
+                opacity: 1;
+                scale: 1;
+            }
+        }
+
+        .slider-arrows {
+            position: absolute;
+            transform: translateY(-100%);
+            top: -3.2rem;
+            right: 0;
+
+            @media #{$lg} {
+                position: static;
+                width: max-content;
+                transform: none;
+                margin: 0 0 1rem auto;
+            }
+        }
+    }
+
+    &__item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        background-color: #fff;
+        box-sizing: border-box;
+        border: $color-border 1px solid;
+        border-radius: 1.2rem;
+        overflow: hidden;
+
+        @media #{$lg} {
+            max-width: 34.7rem;
+        }
+
+        &-images {
+            flex-shrink: 0;
+            display: flex;
+            gap: 0.2rem;
+            width: 100%;
+            height: 23rem;
+            background-color: $color-border;
+
+            @media #{$lg} {
+                gap: 0.1rem;
+                height: 20.8rem;
+            }
+        }
+
+        &-before, &-after {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 100%;
+
+            span {
+                font-weight: 700;
+                font-size: 1.2rem;
+                line-height: 2.5rem;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                color: $color-primary;
+                position: absolute;
+                background-color: rgba(#fff, 0.95);
+                padding: 0 1rem;
+                border-radius: 0.4rem;
+                top: 1.2rem;
+                left: 1.2rem;
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+        }
+
+        &__content {
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            padding: 1.7rem 2rem 2rem;
+
+            @media #{$lg} {
+                padding: 1rem 2rem 2rem;
+            }
+
+            p {
+                font-weight: 500;
+                font-size: 1.4rem;
+                line-height: 2.1rem;
+                color: $color-text;
+
+                @media #{$lg} {
+                    line-height: 1.8rem;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.8rem;
+                }
+
+                b {
+                    color: $color-primary;
+                }
+            }
+        }
+    }
+
+    .appointment {
+        &__content {
+            p {
+                @media #{$lg} {
+                    font-size: 1.6rem;
+                }
+            }
+        }
+    }
+}

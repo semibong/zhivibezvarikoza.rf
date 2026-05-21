@@ -1,0 +1,42 @@
+.up {
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 4.2rem;
+    height: 4.2rem;
+    box-sizing: border-box;
+    border: 0.2rem $color-text-secondary solid;
+    border-radius: 0.8rem;
+    transition: all .2s linear;
+    cursor: pointer;
+    z-index: 100;
+    right: 7.8rem;
+    bottom: 20rem;
+
+    @media #{$lg} {
+        display: none;
+    }
+
+    &:hover {
+        border-color: $color-active;
+
+        svg path {
+            fill: $color-active;
+        }
+    }
+
+    &-invisible {
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    svg {
+        width: 2rem;
+        height: 2rem;
+
+        path {
+            transition: all .2s linear;
+        }
+    }
+}

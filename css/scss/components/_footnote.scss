@@ -1,0 +1,27 @@
+.footnote {
+    font-weight: 500;
+    font-size: 1.4rem;
+    line-height: 2.2rem;
+    color: #1F4A1A;
+    position: relative;
+    background-color: #E8F5E6;
+    box-sizing: border-box;
+    padding: 1.8rem 1.8rem 1.8rem 7rem;
+    border-left: $color-active 0.3rem solid;
+    border-radius: 0.6rem;
+
+    @media #{$lg} {
+        display: none;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        width: 2.8rem;
+        height: 2.8rem;
+        background: url(../images/svg/footnote-icon.svg) no-repeat center / contain;
+        transform: translateY(-50%);
+        top: 50%;
+        left: 2.1rem;
+    }
+}

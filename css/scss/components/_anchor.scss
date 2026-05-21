@@ -1,0 +1,12 @@
+.anchor {
+    position: absolute;
+    top: -15rem;
+
+    @media #{$lg} {
+        top: -12rem;
+    }
+}
+
+*>.anchor {
+    position: relative;
+}

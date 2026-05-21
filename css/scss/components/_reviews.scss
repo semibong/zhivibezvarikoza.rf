@@ -1,0 +1,287 @@
+.reviews {
+    position: relative;
+    margin-bottom: 11rem;
+
+    @media #{$lg} {
+        margin-bottom: 1.6rem;
+    }
+
+    .title-block {
+        margin-bottom: 4rem;
+
+        @media #{$lg} {
+            margin-bottom: 1.2rem;
+        }
+    }
+
+    &__content {
+        position: relative;
+        display: flex;
+        gap: 2.8rem;
+
+        @media #{$lg} {
+            flex-direction: column;
+            gap: 3.8rem;
+        }
+    }
+
+    &__slider {
+        width: 100%;
+
+        @media #{$lg} {
+            position: relative;
+            padding-bottom: 2.4rem;
+        }
+
+        &-arrows {
+            position: absolute;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transform: translateY(-100%);
+            top: -3rem;
+            right: 0;
+
+            @media #{$lg} {
+                position: static;
+                transform: none;
+                margin-bottom: 1.4rem;
+            }
+        }
+
+        .swiper {
+            overflow: visible;
+
+            &-wrapper {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 2rem;
+
+                @media #{$lg} {
+                    flex-wrap: nowrap;
+                    gap: 0;
+                }
+
+                @media (min-width: 993px) {
+                    transform: none !important;
+                }
+            }
+
+            &-slide {
+                width: calc(50% - 1rem);
+
+                @media #{$lg} {
+                    width: auto;
+                }
+
+                @media (min-width: 993px) {
+                    margin-right: 0 !important;
+                }
+            }
+        }
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 32rem;
+        background-color: #fff;
+        box-sizing: border-box;
+        padding: 2.5rem;
+        border: $color-border 1px solid;
+        border-radius: 1.2rem;
+
+        @media #{$lg} {
+            max-width: 34.7rem;
+            height: 33rem;
+            padding: 2rem 2rem 4rem;
+        }
+
+        &-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.4rem;
+
+            @media #{$lg} {
+                justify-content: start;
+                flex-direction: column-reverse;
+                gap: 1.3rem;
+                margin-bottom: 1.3rem;
+            }
+        }
+
+        &-stars {
+            width: 8.9rem;
+            height: 1.9rem;
+            background: url(../images/svg/stars.svg) no-repeat center / contain;
+
+            div {
+                height: 100%;
+                background: url(../images/svg/stars-active.svg) no-repeat left center / cover;
+            }
+        }
+
+        &-source {
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 2.4rem;
+            color: $color-text-secondary;
+            width: max-content;
+            background-color: #F7F9FB;
+            padding: 0 0.8rem;
+            border-radius: 0.3rem;
+        }
+
+        &-text {
+            font-size: 1.5rem;
+            line-height: 2.2rem;
+            color: $color-text;
+            display: -webkit-box;
+            -webkit-line-clamp: 7;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            @media #{$lg} {
+                font-size: 1.4rem;
+                line-height: 1.8rem;
+            }
+        }
+
+        &-author {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding-top: 2.2rem;
+            border-top: $color-border 1px solid;
+            margin-top: auto;
+
+            @media #{$lg} {
+                padding-top: 1.8rem;
+            }
+
+            span {
+                flex-shrink: 0;
+                font-weight: 700;
+                font-size: 1.6rem;
+                text-transform: uppercase;
+                color: $color-active-secondary;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 4rem;
+                height: 4rem;
+                background-color: #E8F5E6;
+                border-radius: 50%;
+            }
+
+            &__content {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            &-name {
+                font-weight: 700;
+                font-size: 1.4rem;
+                line-height: 1.8rem;
+                color: $color-primary;
+            }
+
+            &-info {
+                font-weight: 500;
+                font-size: 1.3rem;
+                line-height: 1.5rem;
+                text-wrap: nowrap;
+                color: $color-text-secondary;
+            }
+        }
+    }
+
+    &-block {
+        flex-shrink: 0;
+        width: 38.8rem;
+        background: linear-gradient(-20deg, $color-primary, #091788);
+        box-sizing: border-box;
+        padding: 2.8rem;
+        border-radius: 1.2rem;
+
+        @media #{$lg} {
+            width: 100%;
+            padding: 2rem;
+        }
+
+        &-title {
+            font-weight: 700;
+            font-size: 1.8rem;
+            line-height: 2.2rem;
+            color: #fff;
+            margin: 0 0 0.7rem;
+        }
+
+        &-subtitle {
+            font-weight: 500;
+            font-size: 1.4rem;
+            line-height: 2rem;
+            color: rgba(#fff, 0.7);
+            margin-bottom: 4.5rem;
+
+            @media #{$lg} {
+                margin-bottom: 1.3rem;
+            }
+        }
+
+        &__content {
+            margin-bottom: 5.4rem;
+
+            @media #{$lg} {
+                margin-bottom: 2.8rem;
+            }
+        }
+
+        &__item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem;
+            border-bottom: rgba(#fff, 0.12) 1px solid;
+
+            &:last-of-type {
+                border-bottom: none;
+            }
+
+            &-rating {
+                position: relative;
+                display: flex;
+                gap: 0.8rem;
+                padding-left: 2.5rem;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    width: 1.9rem;
+                    height: 1.9rem;
+                    background: url(../images/svg/review-star.svg) no-repeat center / contain;
+                    transform: translateY(-50%);
+                    top: 50%;
+                    left: 0;
+                }
+
+                p {
+                    font-weight: 700;
+                    font-size: 1.4rem;
+                    line-height: 2.2rem;
+                    color: #fff;
+                }
+
+                span {
+                    font-weight: 500;
+                    font-size: 1.5rem;
+                    line-height: 2.2rem;
+                    color: rgba(#fff, 0.6);
+                }
+            }
+        }
+    }
+}

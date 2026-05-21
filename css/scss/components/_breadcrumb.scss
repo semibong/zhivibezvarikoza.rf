@@ -1,0 +1,80 @@
+.breadcrumb {
+    position: relative;
+    padding-top: 1rem;
+    margin-bottom: 0.5rem;
+
+    @media #{$lg} {
+        width: calc(100% + 2.8rem);
+        margin-left: -1.4rem;
+        margin-bottom: 1rem;
+    }
+
+    &::before {
+        content: none;
+        position: absolute;
+        width: 6.2rem;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, #fff);
+        pointer-events: none;
+        z-index: 1;
+        top: 0;
+        right: 0;
+
+        @media #{$lg} {
+            content: '';
+        }
+    }
+
+    &__content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        
+        @media #{$lg} {
+            padding: 0 1.4rem 1rem;
+            overflow-x: auto;
+        }
+
+        &::-webkit-scrollbar {
+            background-color: #fff;
+            height: 1px;
+
+            &-thumb {
+                background-color: #D9D9D9;
+            }
+        }
+    }
+
+    &__item {
+        white-space: nowrap;
+
+        a, span, i {
+            font-style: normal;
+            font-weight: 400;
+            font-size: 1.4rem;
+            line-height: 1.6rem;
+            color: $color-text-secondary;
+
+            @media #{$lg} {
+                text-wrap: nowrap;
+            }
+        }
+
+        &>span {
+            color: $color-text;
+        }
+
+        a {
+            &:hover {
+                span {
+                    color: $color-active;
+                }
+            }
+
+            span {
+                transition: all .1s linear;
+            }
+        }
+    }
+}

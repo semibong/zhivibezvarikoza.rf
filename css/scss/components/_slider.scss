@@ -1,0 +1,77 @@
+.slider {
+    &-arrows {
+        display: flex;
+        gap: 1rem;
+    }
+
+    &-arrow {
+        position: relative;
+        width: 4.2rem;
+        height: 4.2rem;
+        box-sizing: border-box;
+        border: $color-primary 1px solid;
+        border-radius: 0.8rem;
+        transition: all .2s linear;
+        cursor: pointer;
+
+        &::before, &::after {
+            content: '';
+            position: absolute;
+            width: 2rem;
+            height: 2rem;
+            transition: all .2s linear;
+            transform: translate(-50%, -50%);
+            top: 50%;
+            left: 50%;
+        }
+
+        &::before {
+            background: url(../images/svg/slider-arrow.svg) no-repeat center / contain;
+        }
+
+        &::after {
+            background: url(../images/svg/slider-arrow-disabled.svg) no-repeat center / contain;
+            opacity: 0;
+        }
+
+        &-prev {
+            &::before, &::after {
+                rotate: 180deg;
+                transform: translate(50%, 50%);
+            }
+        }
+
+        &.swiper-button-disabled {
+            border-color: #ACACAC80;
+
+            &::before {
+                opacity: 0;
+            }
+
+            &::after {
+                opacity: 1;
+            }
+        }
+    }
+
+    &-progressbar {
+        position: absolute;
+        width: calc(100% - 2.4rem) !important;
+        height: 0.2rem !important;
+        background: $color-border;
+        border-radius: 1rem;
+        transform: translateX(-50%);
+        top: auto !important;
+        left: 50% !important;
+        bottom: 0;
+
+        @media #{$lg} {
+            width: calc(100% - 4rem) !important;
+        }
+
+        span {
+            background: $color-active !important;
+            border-radius: 1rem;
+        }
+    }
+}

@@ -1,0 +1,179 @@
+.articles {
+    margin-bottom: 5.5rem;
+
+    @media #{$lg} {
+        margin-bottom: 2.5rem;
+    }
+
+    .title-block {
+        @media #{$lg} {
+            margin-bottom: 1.2rem;
+        }
+    }
+
+    &__slider {
+        position: relative;
+        padding-bottom: 3.5rem;
+
+        @media #{$lg} {
+            padding-bottom: 2rem;
+        }
+
+        .swiper {
+            overflow: visible;
+
+            &-wrapper {
+                display: flex;
+            }
+            
+            &-slide {
+                height: auto;
+                transition: opacity .5s ease-in-out, scale .5s ease-in-out;
+                opacity: 0;
+                scale: 0.8;
+
+                @media #{$lg} {
+                    width: auto !important;
+                    opacity: 1;
+                    scale: 1;
+                }
+            }
+
+            &-slide-active,
+            &-slide-active + .swiper-slide,
+            &-slide-active + .swiper-slide + .swiper-slide {
+                opacity: 1;
+                scale: 1;
+            }
+        }
+
+        &-arrows {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 6.5rem;
+            transform: translateY(-100%);
+            top: -3.5rem;
+            right: 0;
+
+            @media #{$lg} {
+                position: static;
+                justify-content: space-between;
+                gap: 0;
+                transform: none;
+                margin-bottom: 1.4rem;
+            }
+        }
+    }
+
+    &__item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-color: #fff;
+        box-sizing: border-box;
+        border: $color-border 1px solid;
+        border-radius: 1.2rem;
+        transition: all .2s linear;
+
+        @media #{$lg} {
+            max-width: 34.7rem;
+        }
+
+        &:hover {
+            box-shadow: 0 0.4rem 3rem 0 rgba($color-secondary, 0.1);
+        }
+
+        &>a {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            z-index: 2;
+            top: 0;
+            left: 0;
+        }
+
+        &-image {
+            flex-shrink: 0;
+            display: flex;
+            width: 100%;
+            height: 24rem;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                border-radius: 1.1rem 1.1rem 0 0;
+            }
+        }
+
+        &__content {
+            display: flex;
+            flex-direction: column;
+            padding: 2.3rem 2.3rem 2.6rem;
+
+            @media #{$lg} {
+                padding: 1.6rem 2rem 2.2rem;
+            }
+
+            span {
+                font-weight: 600;
+                font-size: 1.4rem;
+                line-height: 1.8rem;
+                color: $color-active;
+            }
+        }
+
+        &-tag {
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1.5rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: $color-active-secondary;
+            margin-bottom: 1.2rem;
+        }
+
+        &-title {
+            font-weight: 700;
+            font-size: 1.6rem;
+            line-height: 2.2rem;
+            color: $color-primary;
+            height: 4.4rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 1.2rem;
+
+            @media #{$lg} {
+                line-height: 2rem;
+                height: 4rem;
+            }
+        }
+
+        &-text {
+            font-weight: 500;
+            font-size: 1.4rem;
+            line-height: 2rem;
+            color: $color-text;
+            height: 6rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2rem;
+
+            @media #{$lg} {
+                line-height: 1.8rem;
+                height: 7.2rem;
+                -webkit-line-clamp: 4;
+                margin-bottom: 1.2rem;
+            }
+        }
+    }
+}

@@ -1,0 +1,115 @@
+$lg: '(max-width: 992px)';
+$md: '(max-width: 768px)';
+$sm: '(max-width: 576px)';
+
+$font-main: "Montserrat", Arial, sans-serif;
+
+$color-primary: #0A1464;
+$color-secondary: #1A1F3A;
+$color-active: #4BAA41;
+$color-active-secondary: #3F9236;
+$color-text: #4A5270;
+$color-text-secondary: #7A8299;
+$color-border: #E5E9F0;
+
+html {
+    overflow-x: hidden;
+    font-size: calc(100vw / 1920 * 10);
+
+    @media #{$lg} {
+        font-size: calc(100vw / 768 * 10);
+    }
+
+    @media #{$md} {
+        font-size: calc(100vw / 576 * 10);
+    }
+
+    @media #{$sm} {
+        font-size: calc(100vw / 375 * 10);
+    }
+}
+
+body {
+    font-family: $font-main;
+    font-size: 1.6rem;
+    background-color: #fff;
+    overflow-x: hidden;
+
+    &.noscroll {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        overflow-y: hidden;
+    }
+}
+
+main {
+    min-height: calc(100dvh - 46.4rem);
+    padding-top: 11.7rem;
+
+    @media #{$lg} {
+        padding-top: 10.7rem;
+        min-height: calc(100dvh - 100.8rem);
+    }
+}
+
+h1, h2 {
+    font-weight: 600;
+    color: #000;
+}
+
+h1 {
+    font-size: 4rem;
+    line-height: 3.5rem;
+
+    @media #{lg} {
+        font-size: 3rem;
+        line-height: 2.5rem;
+    }
+}
+
+h2 {
+    font-size: 3rem;
+    line-height: 2.5rem;
+
+    @media #{lg} {
+        font-weight: 500;
+        font-size: 2.5rem;
+        line-height: 2rem;
+    }
+}
+
+p {
+    font-weight: 400;
+    font-size: 1.6rem;
+    line-height: 2.2rem;
+    margin: 0;
+
+    @media #{$lg} {
+        font-size: 1.4rem;
+        line-height: 1.8rem;
+    }
+}
+
+a {
+    font-weight: 400;
+    font-size: 1.6rem;
+    text-decoration: none;
+    color: $color-active;
+    transition: all .2s linear;
+
+    &:hover {
+        color: $color-primary;
+    }    
+}
+
+.container {
+    max-width: 119.2rem;
+    width: 100%;
+    margin: 0 auto;
+
+    @media #{$lg} {
+        width: calc(100% - 2.8rem);
+        margin: 0 1.4rem;
+    }
+}
